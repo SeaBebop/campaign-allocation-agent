@@ -4,10 +4,10 @@ My solution to **HackerRank Orchestrate, December 2026: "Are the Campaigns Worki
 
 ## The problem
 Each request is a marketer asking: *"As of this date, where should my remaining budget go, and are my ads working?"* For each of 500 requests, the agent must:
-- use **only evidence reported by the cutoff date**. Late reports, pending counts and limits that start later are deliberate traps in the data;
-- meet the client's **primary metric** and **secondary limit**, within the shared scope caps and per-ad limits;
-- check **creative requirements against the actual images and videos**;
-- analyse completed A/B tests and propose new ones that fit the remaining **money and time**;
+- use **only evidence reported by the cutoff date**. Late reports, pending counts and limits that start later are deliberate traps in the data.
+- meet the client's **primary metric** and **secondary limit**, within the shared scope caps and per-ad limits.
+- check **creative requirements against the actual images and videos**.
+- analyse completed A/B tests and propose new ones that fit the remaining **money and time**.
 - **cite the records** behind every claim.
 
 The output is one CSV row per request with JSON columns: allocations, metrics, creative recommendations, comparisons and evidence.
@@ -38,13 +38,16 @@ request ─► retrieve evidence (cutoff-filtered) ─► exact metrics + caps �
 | Cost | about $0.012 per request, about $6 for the full run |
 
 ## How it was built
-I directed an AI coding agent (Claude Code) that wrote most of the code. My role was orchestration:
-- scoping the architecture before any code was written;
-- setting hard limits: a $50 spend cap with a $15 checkpoint, and an API key that is never read;
-- requiring **independent verification**: fresh Claude Haiku sub-agents audited the work instead of the agent grading itself;
-- approving each phase.
+Claude Code wrote most of the code. **I directed the engineering process**, setting goals, challenging results and approving trade-offs:
+- approving a minimal architecture and setting the model-selection rule: "cheap but not dumb".
+- enforcing a $50 ceiling, a $15 approval checkpoint and SDK-only access to the API key.
+- requiring **fresh, read-only Haiku audits**, blind to the coding agent's conclusions.
+- commissioning triage of 27 judge flags: 22 were judge errors, not reasons to change the agent.
 
-The independent audit caught that the first evaluator was **circular**: it reused the agent's own assumptions. That is the most valuable lesson in the project, and it is written up in [code/DECISIONS.md](code/DECISIONS.md) along with every other decision and its evidence.
+The audit found **8 issues**, including a circular evaluator. My insistence on independent verification exposed checks that merely confirmed the agent's assumptions.
+
+### My decision-making
+**[Decision record](code/DECISIONS.md)**: all 30 decisions, their evidence, ownership and revisions.
 
 ## Repository layout
 ```
@@ -72,6 +75,6 @@ python code/evaluation/main.py --traces code/traces/scored_final --judge
 See [code/README.md](code/README.md) for details.
 
 ## Known limitations
-- Video audio isn't analysed. No record in the dataset depends on it; that was checked, not assumed.
+- Video audio isn't analysed. We checked that no record in the dataset depends on it rather than assuming so.
 - Accuracy on the 500 scored requests is estimated, since there was no answer key.
 - The net value formula is supported by only two worked examples.
