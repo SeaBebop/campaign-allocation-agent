@@ -39,7 +39,7 @@ request ─► retrieve evidence (cutoff-filtered) ─► exact metrics + caps �
 
 ## How it was built
 Claude Code wrote most of the code. **I directed the engineering process**, setting goals, challenging results and approving trade-offs:
-- approving a minimal architecture and setting the model-selection rule: "cheap but not dumb".
+- requesting a full architecture draft before implementation, discussing its strengths, weaknesses and end-to-end data flow, then approving the design I judged the best fit.
 - enforcing a $50 ceiling, a $15 approval checkpoint and SDK-only access to the API key.
 - requiring **fresh, read-only Haiku audits**, blind to the coding agent's conclusions.
 - commissioning triage of 27 judge flags: 22 were judge errors, not reasons to change the agent.
