@@ -1,0 +1,20 @@
+# Challenge data (owned by HackerRank, not redistributed)
+dataset/
+
+# Environments and caches
+code/.venv/
+.venv/
+code/.cache/
+__pycache__/
+*.pyc
+
+# Generated runs and outputs
+code/traces/
+code/runs/*
+!code/runs/usage_scored_final.json
+output.csv
+
+# Submission artifacts and local notes
+*.zip
+log.txt
+.env
